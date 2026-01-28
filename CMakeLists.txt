@@ -1,0 +1,102 @@
+# MMApplications
+# Copyright (C) 2026  Maruf Sarker
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as
+# published by the Free Software Foundation, either version 3 of the
+# License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+cmake_minimum_required(VERSION 3.16)
+
+project(MMApplications VERSION 1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Sql)
+
+if(ANDROID AND Qt6Core_VERSION VERSION_GREATER_EQUAL 6.10.0)
+    find_package(Qt6 REQUIRED COMPONENTS CorePrivate)
+endif()
+
+qt_standard_project_setup(REQUIRES 6.7)
+
+set(MNAME mmapplications)
+
+qt_add_executable(${MNAME}
+    "sources/main.cpp"
+)
+
+qt_add_qml_module(${MNAME}
+    URI MMApplications
+    VERSION 1.0
+    QML_FILES
+        "sources/Main.qml"
+    SOURCES
+)
+
+set(MBIG_RESOURCES "")
+
+if(ANDROID)
+    set(MBIG_RESOURCES "BIG_RESOURCES")
+endif()
+
+qt_add_resources(${MNAME} "assets" "${MBIG_RESOURCES}"
+FILES
+    "assets/app.svg"
+)
+
+target_link_libraries(${MNAME} PRIVATE Qt6::Core)
+target_link_libraries(${MNAME} PRIVATE Qt6::Quick)
+target_link_libraries(${MNAME} PRIVATE Qt6::Sql)
+
+if (ANDROID AND Qt6Core_VERSION VERSION_GREATER_EQUAL 6.10.0)
+    target_link_libraries(${MNAME} PRIVATE Qt6::CorePrivate)
+endif()
+
+target_include_directories(${MNAME} PRIVATE
+    "${CMAKE_SOURCE_DIR}/sources/"
+)
+
+include(GNUInstallDirs)
+install(TARGETS ${MNAME}
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+if(ANDROID)
+    set(QT_ANDROID_BUILD_ALL_ABIS TRUE CACHE BOOL "" FORCE)
+
+    set_target_properties(${MNAME}
+    PROPERTIES
+        QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_SOURCE_DIR}/android"
+    )
+endif()
+
+if(APPLE)
+    set_target_properties(${MNAME}
+    PROPERTIES
+        MACOSX_BUNDLE_GUI_IDENTIFIER "mm.apple.${MNAME}"
+        MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+        MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+        MACOSX_BUNDLE TRUE
+    )
+endif()
+
+if(WIN32)
+    set_target_properties(${MNAME}
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+    )
+endif()
