@@ -20,10 +20,13 @@
 #include <QCoreApplication>
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QIcon>
 
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
+
+    QGuiApplication::setWindowIcon(QIcon(":/assets/app.svg"));
 
     QQmlApplicationEngine engine;
     QObject::connect(
