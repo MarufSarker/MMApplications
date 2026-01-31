@@ -17,7 +17,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(MMApplications VERSION 1.0 LANGUAGES CXX)
+project(MMApplications VERSION 1.0.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -81,6 +81,14 @@ if(ANDROID)
     set_target_properties(${MNAME}
     PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_SOURCE_DIR}/android"
+
+        QT_ANDROID_PACKAGE_NAME "mm.android.applications" # TODO: Qt 6.8+
+        QT_ANDROID_APP_NAME "MM Applications" # TODO: Qt 6.9+
+        QT_ANDROID_APP_ICON "@mipmap/ic_launcher" # TODO: Qt 6.9+
+        QT_ANDROID_TARGET_SDK_VERSION 36
+        QT_ANDROID_MIN_SDK_VERSION 27
+        QT_ANDROID_VERSION_CODE "${CMAKE_PROJECT_VERSION_MAJOR}${CMAKE_PROJECT_VERSION_MINOR}${CMAKE_PROJECT_VERSION_PATCH}"
+        QT_ANDROID_VERSION_NAME "${CMAKE_PROJECT_VERSION}"
     )
 endif()
 
