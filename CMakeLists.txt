@@ -37,11 +37,28 @@ qt_add_executable(${MNAME}
     "sources/main.cpp"
 )
 
+if(Qt6Core_VERSION VERSION_GREATER_EQUAL 6.8.0)
+    qt_policy(SET QTP0004 NEW)
+endif()
+
+set(MSINGLETON_QML
+    "sources/Colors.qml"
+)
+
+set_source_files_properties(
+    ${MSINGLETON_QML}
+PROPERTIES
+    QT_QML_SINGLETON_TYPE TRUE
+)
+
 qt_add_qml_module(${MNAME}
     URI MMApplications
     VERSION 1.0
     QML_FILES
         "sources/Main.qml"
+        ${MSINGLETON_QML}
+        "sources/appsList/AppsList.qml"
+        "sources/appsList/AppItem.qml"
     SOURCES
 )
 

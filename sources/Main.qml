@@ -19,6 +19,7 @@
 
 import QtQuick
 import QtQuick.Controls
+import MMApplications // TODO: remove when Qt 6.8+
 
 
 ApplicationWindow {
@@ -26,4 +27,16 @@ ApplicationWindow {
     height: 480
     visible: true
     title: qsTr("MMApplications")
+    color: Qt.darker(Colors.background, 1.6)
+
+    StackView {
+        id: appsStack
+        anchors.fill: parent
+        initialItem: "qrc:/qt/qml/MMApplications/sources/appsList/AppsList.qml"
+
+        property var resetToInitialItem: function() {
+            appsStack.clear()
+            appsStack.push(appsStack.initialItem)
+        }
+    }
 }
