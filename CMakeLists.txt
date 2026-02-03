@@ -43,6 +43,7 @@ endif()
 
 set(MSINGLETON_QML
     "sources/Colors.qml"
+    "sources/dictionary/DictionaryColors.qml"
 )
 
 set_source_files_properties(
@@ -59,7 +60,14 @@ qt_add_qml_module(${MNAME}
         ${MSINGLETON_QML}
         "sources/appsList/AppsList.qml"
         "sources/appsList/AppItem.qml"
+        # Dictionary
+        "sources/dictionary/Dictionary.qml"
+        "sources/dictionary/DictionaryHeader.qml"
+        "sources/dictionary/DictionaryWords.qml"
     SOURCES
+        # Dictionary
+        "sources/dictionary/DictionaryWordListModel.cpp"
+        "sources/dictionary/DictionaryWordListModel.h"
 )
 
 set(MBIG_RESOURCES "")
@@ -71,6 +79,10 @@ endif()
 qt_add_resources(${MNAME} "assets" "${MBIG_RESOURCES}"
 FILES
     "assets/app.svg"
+    # Dictionary
+    "assets/dictionary/dictionary.sqlite"
+    "assets/dictionary/Dictionary.svg"
+    "assets/dictionary/Dictionary_Horizontal.svg"
 )
 
 target_link_libraries(${MNAME} PRIVATE Qt6::Core)
@@ -82,7 +94,9 @@ if (ANDROID AND Qt6Core_VERSION VERSION_GREATER_EQUAL 6.10.0)
 endif()
 
 target_include_directories(${MNAME} PRIVATE
-    "${CMAKE_SOURCE_DIR}/sources/"
+    "${CMAKE_SOURCE_DIR}/sources"
+    # All headers that declare QML types need to be accessible without any prefix from the project's include path.
+    "${CMAKE_SOURCE_DIR}/sources/dictionary"
 )
 
 include(GNUInstallDirs)

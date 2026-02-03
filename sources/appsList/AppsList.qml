@@ -23,8 +23,8 @@ import MMApplications // TODO: remove when Qt 6.8+
 
 
 Rectangle {
-    width: parent?.width - 20 ?? 0
-    height: parent?.height -20 ?? 0
+    width: parent?.width ?? 0
+    height: parent?.height ?? 0
     radius: 5
     color: Colors.background
 
@@ -55,9 +55,9 @@ Rectangle {
 
         model: ListModel {
             ListElement {
-                name: "Application Name"
-                ui: "/app/entry"
-                icon: "qrc:/assets/app.svg"
+                name: "Dictionary"
+                ui: "qrc:/qt/qml/MMApplications/sources/dictionary/Dictionary.qml"
+                icon: "qrc:/assets/dictionary/Dictionary.svg"
             }
         }
 
