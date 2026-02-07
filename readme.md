@@ -1,4 +1,52 @@
 # MMApplications
+MMApplications is a collection of applications.
+
+* Dictionary
+* Bookmarks Manager
+
+![MMApplications](images/mmapplications.png)
+
+## Dictionary
+Dictionary shows definitions and meanings of words.
+
+Available Languages are
+
+* Bangla
+* English
+
+Available Features are
+
+* Bangla Meaning
+* English Meaning
+* Bangla Synonyms
+* English Synonyms
+* Bangla Pronunciations
+* English Lemma
+* Explanation
+* Example
+* English Sentences
+
+![Dictionary](images/dictionary.png)
+
+## Bookmarks Manager
+Bookmarks Manager provides ability to store and manage bookmarks.
+
+Supported Bookmarks Types are
+
+* URL
+* Container/Folder
+
+Available Features are
+
+* Add Bookmarks
+* Edit Bookmarks
+* Delete Bookmarks
+* Search Bookmarks
+* Organize Bookmarks
+* Export Bookmarks (mm_bookmarks.db)
+* Import Bookmarks (Firefox's places.sqlite and mm_bookmarks.db)
+
+![Bookmarks Manager](images/bookmarksmanager.png)
 
 ## License
     MMApplications
