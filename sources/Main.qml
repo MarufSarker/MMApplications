@@ -23,6 +23,7 @@ import MMApplications // TODO: remove when Qt 6.8+
 
 
 ApplicationWindow {
+    id: applicationWindow
     width: 640
     height: 480
     visible: true
@@ -38,5 +39,18 @@ ApplicationWindow {
             appsStack.clear()
             appsStack.push(appsStack.initialItem)
         }
+    }
+
+    Component.onCompleted: {
+        contentItem.Keys.released.connect(function(event) {
+            if (event.key === Qt.Key_Back) {
+                event.accepted = true
+                if (appsStack && appsStack.depth > 1) {
+                    appsStack.pop()
+                } else {
+                    applicationWindow.close()
+                }
+            }
+        })
     }
 }

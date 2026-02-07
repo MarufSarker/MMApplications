@@ -22,15 +22,19 @@
 #include <QIcon>
 #include <QQmlApplicationEngine>
 
+#include "utilities/commandline.h"
 #include "utilities/platform.h"
 
 
 int main(int argc, char *argv[]) {
+    mm::qt::initializePlatform();
+
+    if (processCommandLineArguments(argc, argv))
+        return 0;
+
     QGuiApplication app(argc, argv);
 
     QGuiApplication::setWindowIcon(QIcon(":/assets/app.svg"));
-
-    mm::qt::initializePlatform();
 
     QQmlApplicationEngine engine;
     QObject::connect(

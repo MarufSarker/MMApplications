@@ -78,6 +78,8 @@ qt_add_qml_module(${MNAME}
         "sources/bookmarksmanager/BookmarksManagerVacuumDialog.qml"
         "sources/bookmarksmanager/BookmarksSearch.qml"
     SOURCES
+        "sources/utilities/commandline.cpp"
+        "sources/utilities/commandline.h"
         "sources/utilities/platform.cpp"
         "sources/utilities/platform.h"
         "sources/utilities/utilities.cpp"
