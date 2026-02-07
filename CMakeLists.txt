@@ -44,6 +44,7 @@ endif()
 set(MSINGLETON_QML
     "sources/Colors.qml"
     "sources/dictionary/DictionaryColors.qml"
+    "sources/bookmarksmanager/BookmarksColors.qml"
 )
 
 set_source_files_properties(
@@ -64,10 +65,35 @@ qt_add_qml_module(${MNAME}
         "sources/dictionary/Dictionary.qml"
         "sources/dictionary/DictionaryHeader.qml"
         "sources/dictionary/DictionaryWords.qml"
+        # Bookmarks Manager
+        "sources/bookmarksmanager/BookmarksAddDialog.qml"
+        "sources/bookmarksmanager/BookmarksEditDialog.qml"
+        "sources/bookmarksmanager/BookmarksManager.qml"
+        "sources/bookmarksmanager/BookmarksManagerBody.qml"
+        "sources/bookmarksmanager/BookmarksManagerDeleteDialog.qml"
+        "sources/bookmarksmanager/BookmarksManagerExportDialog.qml"
+        "sources/bookmarksmanager/BookmarksManagerHeader.qml"
+        "sources/bookmarksmanager/BookmarksManagerImportDialog.qml"
+        "sources/bookmarksmanager/BookmarksManagerSettingsDialog.qml"
+        "sources/bookmarksmanager/BookmarksManagerVacuumDialog.qml"
+        "sources/bookmarksmanager/BookmarksSearch.qml"
     SOURCES
+        "sources/utilities/platform.cpp"
+        "sources/utilities/platform.h"
+        "sources/utilities/utilities.cpp"
+        "sources/utilities/utilities.h"
         # Dictionary
         "sources/dictionary/DictionaryWordListModel.cpp"
         "sources/dictionary/DictionaryWordListModel.h"
+        # Bookmarks Manager
+        "sources/bookmarksmanager/bookmarkslistmodel.cpp"
+        "sources/bookmarksmanager/bookmarkslistmodel.h"
+        "sources/bookmarksmanager/bookmarksmanagerjni.cpp"
+        "sources/bookmarksmanager/bookmarksmanagerjni.h"
+        "sources/bookmarksmanager/bookmarksmanagersettings.cpp"
+        "sources/bookmarksmanager/bookmarksmanagersettings.h"
+        "sources/bookmarksmanager/bookmarkssql.cpp"
+        "sources/bookmarksmanager/bookmarkssql.h"
 )
 
 set(MBIG_RESOURCES "")
@@ -83,6 +109,10 @@ FILES
     "assets/dictionary/dictionary.sqlite"
     "assets/dictionary/Dictionary.svg"
     "assets/dictionary/Dictionary_Horizontal.svg"
+    # Bookmarks Manager
+    "assets/bookmarksmanager/bookmarks.svg"
+    "assets/bookmarksmanager/folder.svg"
+    "assets/bookmarksmanager/link.svg"
 )
 
 target_link_libraries(${MNAME} PRIVATE Qt6::Core)
@@ -97,6 +127,7 @@ target_include_directories(${MNAME} PRIVATE
     "${CMAKE_SOURCE_DIR}/sources"
     # All headers that declare QML types need to be accessible without any prefix from the project's include path.
     "${CMAKE_SOURCE_DIR}/sources/dictionary"
+    "${CMAKE_SOURCE_DIR}/sources/bookmarksmanager"
 )
 
 include(GNUInstallDirs)

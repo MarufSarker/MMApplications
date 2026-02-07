@@ -19,14 +19,18 @@
 
 #include <QCoreApplication>
 #include <QGuiApplication>
-#include <QQmlApplicationEngine>
 #include <QIcon>
+#include <QQmlApplicationEngine>
+
+#include "utilities/platform.h"
 
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
 
     QGuiApplication::setWindowIcon(QIcon(":/assets/app.svg"));
+
+    mm::qt::initializePlatform();
 
     QQmlApplicationEngine engine;
     QObject::connect(

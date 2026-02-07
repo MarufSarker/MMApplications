@@ -59,6 +59,11 @@ Rectangle {
                 ui: "qrc:/qt/qml/MMApplications/sources/dictionary/Dictionary.qml"
                 icon: "qrc:/assets/dictionary/Dictionary.svg"
             }
+            ListElement {
+                name: "Bookmarks Manager"
+                ui: "qrc:/qt/qml/MMApplications/sources/bookmarksmanager/BookmarksManager.qml"
+                icon: "qrc:/assets/bookmarksmanager/bookmarks.svg"
+            }
         }
 
         delegate: AppItem {}
